@@ -1,0 +1,18 @@
+# One entry per selected deployable checkpoint. Never place credentials here.
+schema_version: 1
+weights: []
+
+# Example:
+# weights:
+#   - name: left_atrium_best
+#     file: tracks/left_atrium/la_scar_quantification_mri/weights/best.safetensors
+#     sha256: "<64 lowercase hexadecimal characters>"
+#     git_commit: "<training-code commit>"
+#     config: tracks/left_atrium/la_scar_quantification_mri/configs/inference.yaml
+#     track: left_atrium
+#     task: la_scar_quantification_mri
+#     source: git-lfs
+#     contains_restricted_data: false
+#     sharing_approval: "<organizer or institutional confirmation reference>"
+#     docker_image: "<image tag or digest>"
+#     notes: "Best validation checkpoint; inference only."
