@@ -44,3 +44,11 @@ near no-op for the current model stack.
 Deployable weights and final Docker tarballs are managed outside normal Git.
 If weights are added to this repository later, they should be placed under
 `weights/` through Git LFS and documented in a manifest.
+
+Current Hugging Face artifact targets:
+
+- Model weights: https://huggingface.co/DZW666/MICCAI_CARE_Challenge
+- Dataset packages: https://huggingface.co/datasets/DZW666/MICCAI_CARE_DATASETS
+
+Do not commit Hugging Face access tokens, server credentials, raw data, model
+weights, or Docker archives to this GitHub repository.
