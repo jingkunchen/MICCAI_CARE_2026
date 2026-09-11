@@ -39,6 +39,16 @@ near no-op for the current model stack.
 - `mr`: MR branch notes.
 - `weights`: placeholder for selected deployable checkpoints via Git LFS.
 
+## Manuscript evidence utilities
+
+The CT manuscript revision uses a structure-level reliability framing. The
+helper script
+`code/track4_wholeheart/scripts/analyze_ct_reliability_for_paper.py` rebuilds
+paper-ready ablation, reliability-routing, and RA error-profile tables from
+restored case-level metric CSV files. This script does not require retraining;
+it is intended for recovering manuscript evidence after the external CARE
+prediction artifacts and GT labels are restored on a server.
+
 ## External artifacts
 
 Deployable weights and final Docker tarballs are managed outside normal Git.

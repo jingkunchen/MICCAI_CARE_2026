@@ -15,6 +15,31 @@ Key files:
 - `../code/track4_wholeheart/scripts/fuse_selected_labels.py`
 - `../code/track4_wholeheart/scripts/restore_label_values.py`
 - `../code/track4_wholeheart/scripts/check_prediction_sanity.py`
+- `../code/track4_wholeheart/scripts/analyze_ct_reliability_for_paper.py`
 
 Weights and nnU-Net result folders are external artifacts and are not committed
 to this source repository.
+
+## Paper experiment recovery
+
+The original inference results, OOF predictions, probability maps, and CARE
+data are external artifacts. When those artifacts are restored on a server, use
+`analyze_ct_reliability_for_paper.py` to regenerate the manuscript evidence
+tables from case-level metric CSV files:
+
+```bash
+python code/track4_wholeheart/scripts/analyze_ct_reliability_for_paper.py \
+  --case-csv nnunet_legacy=/path/to/nnunet_legacy_case.csv \
+  --case-csv primary_legacy=/path/to/primary_legacy_case.csv \
+  --case-csv final_pipeline=/path/to/final_pipeline_case.csv \
+  --primary-run primary_legacy \
+  --donor-run nnunet_legacy \
+  --final-run final_pipeline \
+  --output-dir /path/to/paper_ct_analysis
+```
+
+If prediction masks and GT segmentations are available, add `--pred-dir` and
+`--gt-dir` arguments to export RA false-positive/false-negative volume
+profiles for qualitative error analysis. This supports the revised paper
+framing of structure-level reliability routing rather than a hand-written
+single-structure patch.
