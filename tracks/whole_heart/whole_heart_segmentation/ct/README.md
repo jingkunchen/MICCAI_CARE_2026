@@ -16,9 +16,15 @@ Key files:
 - `../code/track4_wholeheart/scripts/restore_label_values.py`
 - `../code/track4_wholeheart/scripts/check_prediction_sanity.py`
 - `../code/track4_wholeheart/scripts/analyze_ct_reliability_for_paper.py`
+- `../code/track4_wholeheart/nnunet_extensions/STUNetTrainerCARE.py`
 
 Weights and nnU-Net result folders are external artifacts and are not committed
 to this source repository.
+
+`STUNetTrainerCARE.py` is an inference-only compatibility trainer for the
+released STU-Net1000 CT checkpoints. It reconstructs the residual STU-Net base
+architecture used by the archived weights so validation and manuscript
+ablations can be rerun without depending on the original deleted server image.
 
 ## Paper experiment recovery
 
