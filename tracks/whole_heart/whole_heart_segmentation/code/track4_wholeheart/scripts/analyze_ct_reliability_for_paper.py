@@ -52,13 +52,17 @@ def finite_median(values) -> float:
 def read_metric_rows(path: Path, run_name: str | None = None) -> list[dict[str, str]]:
     with path.open("r", newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    if run_name is not None:
-        for row in rows:
-            row["run"] = run_name
     required = {"run", "fold", "case", "class", "dsc", "hd_mm", "assd_mm"}
     missing = required.difference(rows[0].keys()) if rows else required
     if missing:
         raise ValueError(f"{path} is missing required columns: {sorted(missing)}")
+    if run_name is not None:
+        matched = [row for row in rows if row.get("run") == run_name]
+        if matched:
+            rows = matched
+        else:
+            for row in rows:
+                row["run"] = run_name
     return rows
 
 
@@ -182,7 +186,7 @@ def ra_error_profile(pred_dirs: dict[str, Path], gt_dir: Path, label: int) -> li
     sitk = load_sitk()
     rows = []
     for run, pred_dir in pred_dirs.items():
-        for pred_path in sorted(pred_dir.glob("*.nii.gz")):
+        for pred_path in sorted(pred_dir.rglob("*.nii.gz")):
             gt_path = find_gt_path(gt_dir, pred_path.name)
             if gt_path is None:
                 continue
