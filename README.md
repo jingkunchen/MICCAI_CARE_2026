@@ -15,14 +15,14 @@ Research code, papers, and challenge results from Team Monster at
 Positions follow the organizers’ published table order. The denominator is the
 number of entries shown in each public leaderboard.
 
-| Task | Position | Reported metrics | Source |
-| --- | ---: | --- | --- |
-| Left atrial multi-structure segmentation (CT) | **1 / 6** | Dice 0.9549 · HD 9.2957 mm | [Left Atrium](https://zmic.org.cn/care_2026/track_leftatrium/#leaderboards) |
-| Contrast-enhanced liver segmentation (LiSeg) | **2 / 14** | In-domain: Dice 0.9713, HD 20.1800 mm · Out-of-domain: Dice 0.9797, HD 11.3600 mm | [Liver](https://www.zmic.org.cn/care_2026/track_liver/#leaderboards) |
-| Whole-heart segmentation (MRI) | **3 / 14** | Whole-heart Dice 0.9005 · HD 21.0346 mm | [Whole Heart](https://zmic.org.cn/care_2026/track_wholeheart/#leaderboards) |
-| Left atrial cavity segmentation (MRI) | **4 / 4** | Dice 0.8299 · HD 20.3099 mm | [Left Atrium](https://zmic.org.cn/care_2026/track_leftatrium/#leaderboards) |
-| Whole-heart segmentation (CT) | **5 / 14** | Whole-heart Dice 0.9394 · HD 12.0265 mm | [Whole Heart](https://zmic.org.cn/care_2026/track_wholeheart/#leaderboards) |
-| Left atrial scar quantification (MRI) | **6 / 9** | ACC 0.6562 · G-DSC 0.3710 · SEN 0.3124 | [Left Atrium](https://zmic.org.cn/care_2026/track_leftatrium/#leaderboards) |
+| Track | Task | Position | Reported metrics |
+| --- | --- | ---: | --- |
+| [CARE-Left Atrium](https://zmic.org.cn/care_2026/track_leftatrium/#leaderboards) | Left atrial multi-structure segmentation (CT) | **1 / 6** | Dice 0.9549 · HD 9.2957 mm |
+| [CARE-Liver](https://www.zmic.org.cn/care_2026/track_liver/#leaderboards) | Contrast-enhanced liver segmentation (LiSeg) | **2 / 14** | In-domain: Dice 0.9713, HD 20.1800 mm · Out-of-domain: Dice 0.9797, HD 11.3600 mm |
+| [CARE-Whole Heart](https://zmic.org.cn/care_2026/track_wholeheart/#leaderboards) | Whole-heart segmentation (MRI) | **3 / 14** | Whole-heart Dice 0.9005 · HD 21.0346 mm |
+| [CARE-Left Atrium](https://zmic.org.cn/care_2026/track_leftatrium/#leaderboards) | Left atrial cavity segmentation (MRI) | **4 / 4** | Dice 0.8299 · HD 20.3099 mm |
+| [CARE-Whole Heart](https://zmic.org.cn/care_2026/track_wholeheart/#leaderboards) | Whole-heart segmentation (CT) | **5 / 14** | Whole-heart Dice 0.9394 · HD 12.0265 mm |
+| [CARE-Left Atrium](https://zmic.org.cn/care_2026/track_leftatrium/#leaderboards) | Left atrial scar quantification (MRI) | **6 / 9** | ACC 0.6562 · G-DSC 0.3710 · SEN 0.3124 |
 
 ## Papers
 
