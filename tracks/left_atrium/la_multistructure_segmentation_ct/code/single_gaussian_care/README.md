@@ -65,3 +65,6 @@ before segmentation fold splitting. Fold-validation scores therefore do not
 constitute independent validation of the entire preprocessing-and-training
 pipeline. This upload preserves the historical method and does not re-estimate
 parameters or claim new benchmark results.
+
+Repository visibility was verified as public on2026-12-15. The five binary
+checkpoints remain outside Git until their public-release permission is confirmed.

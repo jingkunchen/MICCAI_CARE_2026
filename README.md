@@ -1,6 +1,11 @@
 # MICCAI CARE 2026
 
-Private development repository for our MICCAI CARE 2026 work.
+Development repository for our MICCAI CARE 2026 work.
+
+Visibility checked through the GitHub API on 2026-12-15: **public**. Do not
+assume that files pushed here are restricted to team members. In particular,
+model-weight publication requires confirmation of sharing permission under
+the CARE data agreement as described below.
 
 ## Repository scope
 
