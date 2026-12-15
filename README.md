@@ -6,12 +6,76 @@
 </p>
 
 <p align="center">
+  <a href="#citations">Citations</a> &nbsp;·&nbsp;
   <a href="#papers-and-code">Papers &amp; code</a> &nbsp;·&nbsp;
   <a href="#official-test-leaderboard">Results</a> &nbsp;·&nbsp;
-  <a href="#citation">Citation</a> &nbsp;·&nbsp;
   <a href="https://www.zmic.org.cn/care_2026/award/">Official awards</a> &nbsp;·&nbsp;
   <a href="https://www.zmic.org.cn/care_2026/">Challenge site</a>
 </p>
+
+## Citations
+
+Cite the paper for the method you use. For the repository itself, use GitHub’s **Cite this repository** panel or the [citation metadata](CITATION.cff).
+
+### AGSW-LAMS
+
+[AGSW-LAMS: Adaptive Gaussian Soft Windowing for Left Atrial Multi-Structure Segmentation](https://papers.miccai.org/miccai-2026-sat/CARE_022.html)
+
+```bibtex
+@inproceedings{Wang2026AGSWLAMS,
+  author    = {Wang, Fangchen and Zhang, Xiao and Chen, Xiaoan and Luo, Shengda and Chen, Jingkun},
+  title     = {{AGSW-LAMS: Adaptive Gaussian Soft Windowing for Left Atrial Multi-Structure Segmentation}},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026 Workshops and Challenges},
+  year      = {2026},
+  publisher = {Springer Nature Switzerland},
+  url       = {https://papers.miccai.org/miccai-2026-sat/CARE_022.html}
+}
+```
+
+### CIRSeg
+
+[CIRSeg: Coarse-to-Fine Intensity-Robust Liver Segmentation with Source-Free Continual Test-Time Adaptation](https://papers.miccai.org/miccai-2026-sat/CARE_030.html)
+
+```bibtex
+@inproceedings{Xu2026CIRSeg,
+  author    = {Xu, Ruoshi and Gao, Mingqi and Luo, Shengda and Chen, Jingkun},
+  title     = {{CIRSeg: Coarse-to-Fine Intensity-Robust Liver Segmentation with Source-Free Continual Test-Time Adaptation}},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026 Workshops and Challenges},
+  year      = {2026},
+  publisher = {Springer Nature Switzerland},
+  url       = {https://papers.miccai.org/miccai-2026-sat/CARE_030.html}
+}
+```
+
+### Whole Heart MRI
+
+[Structure-Reliability-Guided ROI and Donor Fusion for Multi-Center MR Whole-Heart Segmentation](https://papers.miccai.org/miccai-2026-sat/CARE_029.html)
+
+```bibtex
+@inproceedings{Du2026WholeHeartMRI,
+  author    = {Du, Yanhong and Zhang, Xiao and Chen, Xiaoan and Feng, Jun and Chen, Jingkun},
+  title     = {{Structure-Reliability-Guided ROI and Donor Fusion for Multi-Center MR Whole-Heart Segmentation}},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026 Workshops and Challenges},
+  year      = {2026},
+  publisher = {Springer Nature Switzerland},
+  url       = {https://papers.miccai.org/miccai-2026-sat/CARE_029.html}
+}
+```
+
+### MyoPS
+
+[Decoupling Supervision and Recoupling Context: Reliability-Aware Soft-Prior Learning for Myocardial Scar and Edema Segmentation](https://papers.miccai.org/miccai-2026-sat/CARE_047.html)
+
+```bibtex
+@inproceedings{Wang2026MyoPS,
+  author    = {Wang, Chenxu and Zhu, Rongxin and Chen, Xiaoan and Luo, Shengda and Chen, Jingkun},
+  title     = {{Decoupling Supervision and Recoupling Context: Reliability-Aware Soft-Prior Learning for Myocardial Scar and Edema Segmentation}},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026 Workshops and Challenges},
+  year      = {2026},
+  publisher = {Springer Nature Switzerland},
+  url       = {https://papers.miccai.org/miccai-2026-sat/CARE_047.html}
+}
+```
 
 ## Papers and code
 
@@ -20,14 +84,14 @@
     <td width="50%" valign="top">
       <h3>Left Atrium</h3>
       <p>CT multi-structure segmentation<br>
-        <a href="https://papers.miccai.org/miccai-2026-sat/CARE_022.html"><strong>AGSW-LAMS</strong></a> · <a href="docs/CITATIONS.md#agsw-lams">BibTeX</a>
+        <a href="https://papers.miccai.org/miccai-2026-sat/CARE_022.html"><strong>AGSW-LAMS</strong></a> · <a href="#agsw-lams">BibTeX</a>
       </p>
       <p><a href="tracks/left_atrium/la_multistructure_segmentation_ct/code/single_gaussian_care/">Single-Gaussian baseline</a> · <a href="tracks/left_atrium/la_multistructure_segmentation_ct/weights/">Weights</a> · <a href="tracks/left_atrium/la_multistructure_segmentation_ct/code/single_gaussian_care/reports/training/">Logs</a></p>
     </td>
     <td width="50%" valign="top">
       <h3>Liver</h3>
       <p>Contrast-enhanced liver segmentation<br>
-        <a href="https://papers.miccai.org/miccai-2026-sat/CARE_030.html"><strong>CIRSeg</strong></a> · <a href="docs/CITATIONS.md#cirseg">BibTeX</a>
+        <a href="https://papers.miccai.org/miccai-2026-sat/CARE_030.html"><strong>CIRSeg</strong></a> · <a href="#cirseg">BibTeX</a>
       </p>
       <p><a href="tracks/liver/liseg/">LiSeg code</a> · <a href="https://arxiv.org/abs/2610.09784">arXiv</a></p>
     </td>
@@ -36,14 +100,14 @@
     <td width="50%" valign="top">
       <h3>Whole Heart</h3>
       <p>CT and MRI whole-heart segmentation<br>
-        <a href="https://papers.miccai.org/miccai-2026-sat/CARE_029.html"><strong>MRI whole-heart paper</strong></a> · <a href="docs/CITATIONS.md#whole-heart-mri">BibTeX</a>
+        <a href="https://papers.miccai.org/miccai-2026-sat/CARE_029.html"><strong>MRI whole-heart paper</strong></a> · <a href="#whole-heart-mri">BibTeX</a>
       </p>
       <p><a href="tracks/whole_heart/whole_heart_segmentation/">CT and MRI code</a></p>
     </td>
     <td width="50%" valign="top">
       <h3>Myocardium</h3>
       <p>Myocardial scar and edema segmentation<br>
-        <a href="https://papers.miccai.org/miccai-2026-sat/CARE_047.html"><strong>MyoPS paper</strong></a> · <a href="docs/CITATIONS.md#myops">BibTeX</a>
+        <a href="https://papers.miccai.org/miccai-2026-sat/CARE_047.html"><strong>MyoPS paper</strong></a> · <a href="#myops">BibTeX</a>
       </p>
       <p>Official validation results in the paper</p>
     </td>
@@ -74,10 +138,6 @@ Positions follow the published leaderboard order. Totals count the entries shown
 
 </details>
 
-## Citation
-
-Cite the paper for the method you use. [Copy BibTeX for the four papers](docs/CITATIONS.md).
-For the repository itself, use GitHub’s **Cite this repository** panel or the [citation metadata](CITATION.cff).
 
 ## Repository guide
 
