@@ -1,6 +1,41 @@
-# MICCAI CARE 2026
+# Team Monster at MICCAI CARE 2026
 
-Private development repository for our MICCAI CARE 2026 work.
+Research code, papers, and challenge results from Team Monster at
+[MICCAI CARE 2026](https://www.zmic.org.cn/care_2026/).
+
+## Awards
+
+- **Best Performance Award** for CT left atrial multi-structure segmentation.
+- **Best Paper Runner-up Award** for *AGSW-LAMS*.
+
+[Official awards and team credits](https://www.zmic.org.cn/care_2026/award/)
+
+## Official test leaderboard
+
+Positions follow the organizers’ published table order. The denominator is the
+number of entries shown in each public leaderboard.
+
+| Task | Position | Reported metrics | Source |
+| --- | ---: | --- | --- |
+| Left atrial multi-structure segmentation (CT) | **1 / 6** | Dice 0.9549 · HD 9.2957 mm | [Left Atrium](https://zmic.org.cn/care_2026/track_leftatrium/#leaderboards) |
+| Contrast-enhanced liver segmentation (LiSeg) | **2 / 14** | In-domain: Dice 0.9713, HD 20.1800 mm · Out-of-domain: Dice 0.9797, HD 11.3600 mm | [Liver](https://www.zmic.org.cn/care_2026/track_liver/#leaderboards) |
+| Whole-heart segmentation (MRI) | **3 / 14** | Whole-heart Dice 0.9005 · HD 21.0346 mm | [Whole Heart](https://zmic.org.cn/care_2026/track_wholeheart/#leaderboards) |
+| Left atrial cavity segmentation (MRI) | **4 / 4** | Dice 0.8299 · HD 20.3099 mm | [Left Atrium](https://zmic.org.cn/care_2026/track_leftatrium/#leaderboards) |
+| Whole-heart segmentation (CT) | **5 / 14** | Whole-heart Dice 0.9394 · HD 12.0265 mm | [Whole Heart](https://zmic.org.cn/care_2026/track_wholeheart/#leaderboards) |
+| Left atrial scar quantification (MRI) | **6 / 9** | ACC 0.6562 · G-DSC 0.3710 · SEN 0.3124 | [Left Atrium](https://zmic.org.cn/care_2026/track_leftatrium/#leaderboards) |
+
+## Papers
+
+The MICCAI Open Access pages provide the papers and BibTeX citations.
+
+| Task | Paper | Code |
+| --- | --- | --- |
+| Left atrial multi-structure segmentation (CT) | Wang et al., [AGSW-LAMS: Adaptive Gaussian Soft Windowing for Left Atrial Multi-Structure Segmentation](https://papers.miccai.org/miccai-2026-sat/CARE_022.html) | — |
+| Contrast-enhanced liver segmentation | Xu et al., [CIRSeg: Coarse-to-Fine Intensity-Robust Liver Segmentation with Source-Free Continual Test-Time Adaptation](https://papers.miccai.org/miccai-2026-sat/CARE_030.html) · [arXiv](https://arxiv.org/abs/2610.09784) | [LiSeg](tracks/liver/liseg/) |
+| Whole-heart segmentation (MRI) | Du et al., [Structure-Reliability-Guided ROI and Donor Fusion for Multi-Center MR Whole-Heart Segmentation](https://papers.miccai.org/miccai-2026-sat/CARE_029.html) | [Whole Heart](tracks/whole_heart/whole_heart_segmentation/) |
+| Myocardial scar and edema segmentation | Wang et al., [Decoupling Supervision and Recoupling Context: Reliability-Aware Soft-Prior Learning for Myocardial Scar and Edema Segmentation](https://papers.miccai.org/miccai-2026-sat/CARE_047.html) | — |
+
+The MyoPS paper reports results on the official validation set.
 
 ## Repository scope
 
@@ -16,7 +51,7 @@ people and non-commercial scientific research; a private GitHub repository does
 not replace those restrictions. Ignore rules reduce accidental additions but can
 be bypassed, so every push also requires review and a safety scan.
 
-## Suggested layout
+## Repository layout
 
 ```text
 tracks/
