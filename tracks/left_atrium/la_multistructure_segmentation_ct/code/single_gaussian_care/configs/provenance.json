@@ -1,0 +1,48 @@
+{
+  "method": "single Gaussian per class, no GMM",
+  "folds": [
+    {
+      "fold": 0,
+      "epoch": 500,
+      "source_sha256": "a1de326b7049bd90237810a5fb74405c8c3a010f25a888b8d6a65a2597d8ba9f",
+      "inference_sha256": "ba239d669d990a8d7ede2319a21d442acdc60fe804d04f57fb96b1d086d9032d",
+      "bytes": 122419018
+    },
+    {
+      "fold": 1,
+      "epoch": 500,
+      "source_sha256": "093eec5d5f9277c299165f611729f1682e128ac02f007b894c64cf4006282d8c",
+      "inference_sha256": "4d2959210273a57713f5ed15d9e917d3d9da00f7251c9008a4bea8c67afa19ed",
+      "bytes": 122419018
+    },
+    {
+      "fold": 2,
+      "epoch": 500,
+      "source_sha256": "ff07e010214c99cfb9cdabf24f65790deab38a26f642b5583e211048425385b9",
+      "inference_sha256": "e347146f4f4f56778222d033b8787d86e7cbdf8e211d08f59882c08c9f6b38a4",
+      "bytes": 122419018
+    },
+    {
+      "fold": 3,
+      "epoch": 500,
+      "source_sha256": "8bf050fb537c9e493fdcfcd93ab02c526a01d6376cc44f9ebd789b73b5e376ed",
+      "inference_sha256": "1a7dac65de0de0f8b507fe04323176acad019ab25703d2a7d28490386fd814ee",
+      "bytes": 122419018
+    },
+    {
+      "fold": 4,
+      "epoch": 500,
+      "source_sha256": "00bdbee54dc8afb8c06ca83bfd86e3dd3f8643f441089420d35fd23a78a764a7",
+      "inference_sha256": "7fa3a317aec14aaf9721c09f095e47da22810d27d3bd87ad687051d9390e66d1",
+      "bytes": 122419018
+    }
+  ],
+  "removed_fields": [
+    "optimizer_state",
+    "grad_scaler_state",
+    "logging",
+    "_best_ema",
+    "training_paths"
+  ],
+  "sharing_approval": "pending confirmation"
+}
