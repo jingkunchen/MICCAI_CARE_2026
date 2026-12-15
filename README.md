@@ -47,7 +47,7 @@ Positions follow the published table order. Totals count the entries on each pub
 
 - **Left Atrium · CT**\
   [AGSW-LAMS: Adaptive Gaussian Soft Windowing for Left Atrial Multi-Structure Segmentation](https://papers.miccai.org/miccai-2026-sat/CARE_022.html) · Wang et al.\
-  [Single-Gaussian CT code](https://github.com/jingkunchen/MICCAI_CARE_2026/tree/33236ca48da145525b5030e1d6dad28c0c766972/tracks/left_atrium/la_multistructure_segmentation_ct/code/single_gaussian_care) · [Draft PR #3](https://github.com/jingkunchen/MICCAI_CARE_2026/pull/3)
+  [Single-Gaussian CT code](tracks/left_atrium/la_multistructure_segmentation_ct/code/single_gaussian_care/) · [Five-fold weights](tracks/left_atrium/la_multistructure_segmentation_ct/weights/) · [Training logs](tracks/left_atrium/la_multistructure_segmentation_ct/code/single_gaussian_care/reports/training/)
 
 - **Liver · Contrast-enhanced MRI**\
   [CIRSeg: Coarse-to-Fine Intensity-Robust Liver Segmentation with Source-Free Continual Test-Time Adaptation](https://papers.miccai.org/miccai-2026-sat/CARE_030.html) · Xu et al.\
@@ -71,6 +71,8 @@ The MICCAI paper pages include BibTeX citations.
 <summary>Repository layout, data handling, and contributor checks</summary>
 
 ### Repository scope
+
+This repository is public. Model-weight releases require sharing permission under the CARE data agreement.
 
 - Source code, configurations, tests, and Docker files
 - Reproducible experiment metadata and evaluation summaries

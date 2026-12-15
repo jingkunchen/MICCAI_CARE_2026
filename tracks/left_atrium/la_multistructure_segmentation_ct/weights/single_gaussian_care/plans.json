@@ -1,0 +1,384 @@
+{
+  "dataset_name": "Dataset505_normalization",
+  "plans_name": "nnUNetPlans",
+  "original_median_spacing_after_transp": [
+    0.5,
+    0.49609375,
+    0.49609375
+  ],
+  "original_median_shape_after_transp": [
+    169,
+    186,
+    295
+  ],
+  "image_reader_writer": "NibabelIOWithReorient",
+  "transpose_forward": [
+    0,
+    1,
+    2
+  ],
+  "transpose_backward": [
+    0,
+    1,
+    2
+  ],
+  "configurations": {
+    "2d": {
+      "data_identifier": "nnUNetPlans_2d",
+      "preprocessor_name": "DefaultPreprocessor",
+      "batch_size": 59,
+      "patch_size": [
+        192,
+        288
+      ],
+      "median_image_size_in_voxels": [
+        176.5,
+        276.0
+      ],
+      "spacing": [
+        0.49609375,
+        0.49609375
+      ],
+      "normalization_schemes": [
+        "NoNormalization",
+        "NoNormalization",
+        "NoNormalization",
+        "NoNormalization"
+      ],
+      "use_mask_for_norm": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "resampling_fn_data": "resample_data_or_seg_to_shape",
+      "resampling_fn_seg": "resample_data_or_seg_to_shape",
+      "resampling_fn_data_kwargs": {
+        "is_seg": false,
+        "order": 3,
+        "order_z": 0,
+        "force_separate_z": null
+      },
+      "resampling_fn_seg_kwargs": {
+        "is_seg": true,
+        "order": 1,
+        "order_z": 0,
+        "force_separate_z": null
+      },
+      "resampling_fn_probabilities": "resample_data_or_seg_to_shape",
+      "resampling_fn_probabilities_kwargs": {
+        "is_seg": false,
+        "order": 1,
+        "order_z": 0,
+        "force_separate_z": null
+      },
+      "architecture": {
+        "network_class_name": "dynamic_network_architectures.architectures.unet.PlainConvUNet",
+        "arch_kwargs": {
+          "n_stages": 6,
+          "features_per_stage": [
+            32,
+            64,
+            128,
+            256,
+            512,
+            512
+          ],
+          "conv_op": "torch.nn.modules.conv.Conv2d",
+          "kernel_sizes": [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "strides": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "n_conv_per_stage": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "n_conv_per_stage_decoder": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "conv_bias": true,
+          "norm_op": "torch.nn.modules.instancenorm.InstanceNorm2d",
+          "norm_op_kwargs": {
+            "eps": 1e-05,
+            "affine": true
+          },
+          "dropout_op": null,
+          "dropout_op_kwargs": null,
+          "nonlin": "torch.nn.LeakyReLU",
+          "nonlin_kwargs": {
+            "inplace": true
+          }
+        },
+        "_kw_requires_import": [
+          "conv_op",
+          "norm_op",
+          "dropout_op",
+          "nonlin"
+        ]
+      },
+      "batch_dice": true
+    },
+    "3d_fullres": {
+      "data_identifier": "nnUNetPlans_3d_fullres",
+      "preprocessor_name": "DefaultPreprocessor",
+      "batch_size": 2,
+      "patch_size": [
+        112,
+        112,
+        192
+      ],
+      "median_image_size_in_voxels": [
+        169.0,
+        176.5,
+        276.0
+      ],
+      "spacing": [
+        0.5,
+        0.49609375,
+        0.49609375
+      ],
+      "normalization_schemes": [
+        "NoNormalization",
+        "NoNormalization",
+        "NoNormalization",
+        "NoNormalization"
+      ],
+      "use_mask_for_norm": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "resampling_fn_data": "resample_data_or_seg_to_shape",
+      "resampling_fn_seg": "resample_data_or_seg_to_shape",
+      "resampling_fn_data_kwargs": {
+        "is_seg": false,
+        "order": 3,
+        "order_z": 0,
+        "force_separate_z": null
+      },
+      "resampling_fn_seg_kwargs": {
+        "is_seg": true,
+        "order": 1,
+        "order_z": 0,
+        "force_separate_z": null
+      },
+      "resampling_fn_probabilities": "resample_data_or_seg_to_shape",
+      "resampling_fn_probabilities_kwargs": {
+        "is_seg": false,
+        "order": 1,
+        "order_z": 0,
+        "force_separate_z": null
+      },
+      "architecture": {
+        "network_class_name": "dynamic_network_architectures.architectures.unet.PlainConvUNet",
+        "arch_kwargs": {
+          "n_stages": 6,
+          "features_per_stage": [
+            32,
+            64,
+            128,
+            256,
+            320,
+            320
+          ],
+          "conv_op": "torch.nn.modules.conv.Conv3d",
+          "kernel_sizes": [
+            [
+              3,
+              3,
+              3
+            ],
+            [
+              3,
+              3,
+              3
+            ],
+            [
+              3,
+              3,
+              3
+            ],
+            [
+              3,
+              3,
+              3
+            ],
+            [
+              3,
+              3,
+              3
+            ],
+            [
+              3,
+              3,
+              3
+            ]
+          ],
+          "strides": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              1,
+              1,
+              2
+            ]
+          ],
+          "n_conv_per_stage": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "n_conv_per_stage_decoder": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "conv_bias": true,
+          "norm_op": "torch.nn.modules.instancenorm.InstanceNorm3d",
+          "norm_op_kwargs": {
+            "eps": 1e-05,
+            "affine": true
+          },
+          "dropout_op": null,
+          "dropout_op_kwargs": null,
+          "nonlin": "torch.nn.LeakyReLU",
+          "nonlin_kwargs": {
+            "inplace": true
+          }
+        },
+        "_kw_requires_import": [
+          "conv_op",
+          "norm_op",
+          "dropout_op",
+          "nonlin"
+        ]
+      },
+      "batch_dice": false
+    }
+  },
+  "experiment_planner_used": "ExperimentPlanner",
+  "label_manager": "LabelManager",
+  "foreground_intensity_properties_per_channel": {
+    "0": {
+      "max": 5.785933494567871,
+      "mean": 1.8947372436523438,
+      "median": 1.9127837419509888,
+      "min": -0.771316409111023,
+      "percentile_00_5": 1.166123628616333,
+      "percentile_99_5": 2.717745542526245,
+      "std": 0.32669445872306824
+    },
+    "1": {
+      "max": 1.9112591743469238,
+      "mean": 1.1400281190872192,
+      "median": 1.4523392915725708,
+      "min": -0.7782461643218994,
+      "percentile_00_5": -0.6475772261619568,
+      "percentile_99_5": 1.9112050533294678,
+      "std": 0.7778071165084839
+    },
+    "2": {
+      "max": 1.476285457611084,
+      "mean": -0.483770489692688,
+      "median": -0.7779431939125061,
+      "min": -0.7782461643218994,
+      "percentile_00_5": -0.7782461643218994,
+      "percentile_99_5": 1.4727402925491333,
+      "std": 0.6115137338638306
+    },
+    "3": {
+      "max": 1.7494808435440063,
+      "mean": 0.6359244585037231,
+      "median": 0.7300772666931152,
+      "min": -0.7782461643218994,
+      "percentile_00_5": -0.7769078612327576,
+      "percentile_99_5": 1.749363660812378,
+      "std": 0.8395740985870361
+    }
+  }
+}
