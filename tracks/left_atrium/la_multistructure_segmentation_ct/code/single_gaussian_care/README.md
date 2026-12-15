@@ -12,14 +12,16 @@ Install `requirements.txt` in a Python 3.11 environment with matching CUDA PyTor
 For exact training compatibility, apply `nnunet_compat.patch` to the pinned
 nnUNet source checkout before installing it editable. The patch preserves the
 server's external trainer lookup and student/teacher resume checkpoint handling.
-No data, case lists, individual metrics, predictions, or training logs are included.
+No CARE data, case lists, individual metrics, predictions, or raw training logs are included. Sanitized aggregate training logs are provided below.
 
 ## Fixed-weight inference
 
-The deployable model folder must contain configs/plans.json, configs/dataset.json,
-and fold_0 through fold_4/checkpoint_final.pth. The selected checkpoint is prepared separately;
-All five inference checkpoints have been exported without training state; weight publication is pending confirmation of its sharing status under the CARE
-data agreement. Its checksum and provenance are in configs/provenance.json.
+The deployable model folder must contain plans.json, dataset.json,
+and fold_0 through fold_4/checkpoint_final.pth. All five selected inference-only
+weights are available through Git LFS under `../../weights/single_gaussian_care/`.
+Run `git lfs pull` after cloning. SHA-256 values and provenance are recorded in
+configs/provenance.json and the repository-wide artifacts/weights.manifest.yaml.
+The user explicitly authorized public weight release on2026-12-15.
 
 ```bash
 python infer.py --input /input --output /output --model /opt/model --folds 0,1,2,3,4
@@ -66,5 +68,15 @@ constitute independent validation of the entire preprocessing-and-training
 pipeline. This upload preserves the historical method and does not re-estimate
 parameters or claim new benchmark results.
 
-Repository visibility was verified as public on2026-12-15. The five binary
-checkpoints remain outside Git until their public-release permission is confirmed.
+Repository visibility was verified as public on2026-12-15. All five binary
+checkpoints were released with explicit user authorization and are tracked by Git LFS.
+
+## Historical training logs
+
+Sanitized epoch-level training logs for folds0–4 are in reports/training/. Only
+aggregate loss, Dice, learning rate, timing and epoch events are retained. No
+case identifiers, image geometry, paths, arrays, labels or per-case predictions
+are retained. These are available historical log segments: folds0/1 cover
+epochs100–499, fold2 covers31–499, and folds3/4 cover0–499. All exported final
+checkpoints nevertheless report epoch500. Source-log hashes and segment ranges
+are recorded in reports/training/provenance.json.

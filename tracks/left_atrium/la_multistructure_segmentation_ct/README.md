@@ -8,4 +8,4 @@ Git LFS.
 
 Implementation, fixed-weight inference and five-fold checkpoint provenance:
 [`code/single_gaussian_care`](code/single_gaussian_care/README.md).
-Binary weight upload is pending confirmation of sharing permission under the data agreement.
+All five inference-only final checkpoints are available through Git LFS under weights/single_gaussian_care; public release was explicitly authorized by the user.

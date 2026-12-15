@@ -44,5 +44,6 @@
     "_best_ema",
     "training_paths"
   ],
-  "sharing_approval": "pending confirmation"
+  "sharing_approval": "User explicitly authorized public release of all five inference-only weights on2026-12-15",
+  "remote_lfs_download_actions_verified": true
 }
