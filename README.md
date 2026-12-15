@@ -46,7 +46,8 @@ Positions follow the published table order. Totals count the entries on each pub
 ## Papers and code
 
 - **Left Atrium · CT**\
-  [AGSW-LAMS: Adaptive Gaussian Soft Windowing for Left Atrial Multi-Structure Segmentation](https://papers.miccai.org/miccai-2026-sat/CARE_022.html) · Wang et al.
+  [AGSW-LAMS: Adaptive Gaussian Soft Windowing for Left Atrial Multi-Structure Segmentation](https://papers.miccai.org/miccai-2026-sat/CARE_022.html) · Wang et al.\
+  [Single-Gaussian CT code](https://github.com/jingkunchen/MICCAI_CARE_2026/tree/33236ca48da145525b5030e1d6dad28c0c766972/tracks/left_atrium/la_multistructure_segmentation_ct/code/single_gaussian_care) · [Draft PR #3](https://github.com/jingkunchen/MICCAI_CARE_2026/pull/3)
 
 - **Liver · Contrast-enhanced MRI**\
   [CIRSeg: Coarse-to-Fine Intensity-Robust Liver Segmentation with Source-Free Continual Test-Time Adaptation](https://papers.miccai.org/miccai-2026-sat/CARE_030.html) · Xu et al.\
