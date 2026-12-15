@@ -1,13 +1,78 @@
-# MICCAI CARE 2026
+<h1 align="center">Team Monster</h1>
 
-Development repository for our MICCAI CARE 2026 work.
+<p align="center">
+  <a href="https://www.zmic.org.cn/care_2026/">MICCAI CARE 2026</a> · Medical image segmentation
+</p>
 
-Visibility checked through the GitHub API on 2026-12-15: **public**. Do not
-assume that files pushed here are restricted to team members. In particular,
-model-weight publication requires confirmation of sharing permission under
-the CARE data agreement as described below.
+<p align="center">
+  <a href="#official-test-leaderboard">Leaderboard</a> ·
+  <a href="#papers-and-code">Papers &amp; code</a> ·
+  <a href="#repository-guide">Repository guide</a>
+</p>
 
-## Repository scope
+> **Best Performance Award** · CT left atrial multi-structure segmentation
+>
+> **Best Paper Runner-up Award** · AGSW-LAMS
+>
+> [Official awards and team credits](https://www.zmic.org.cn/care_2026/award/)
+
+## Official test leaderboard
+
+| Track | Task | Position |
+| --- | --- | ---: |
+| [CARE-Left Atrium](https://zmic.org.cn/care_2026/track_leftatrium/#leaderboards) | Multi-structure segmentation · CT | **1 / 6** |
+| [CARE-Left Atrium](https://zmic.org.cn/care_2026/track_leftatrium/#leaderboards) | Cavity segmentation · MRI | 4 / 4 |
+| [CARE-Left Atrium](https://zmic.org.cn/care_2026/track_leftatrium/#leaderboards) | Scar quantification · MRI | 6 / 9 |
+| [CARE-Liver](https://www.zmic.org.cn/care_2026/track_liver/#leaderboards) | Contrast-enhanced liver segmentation (LiSeg) | 2 / 14 |
+| [CARE-Whole Heart](https://zmic.org.cn/care_2026/track_wholeheart/#leaderboards) | Whole-heart segmentation · MRI | 3 / 14 |
+| [CARE-Whole Heart](https://zmic.org.cn/care_2026/track_wholeheart/#leaderboards) | Whole-heart segmentation · CT | 5 / 14 |
+
+Positions follow the published table order. Totals count the entries on each public leaderboard.
+
+<details>
+<summary>Test metrics</summary>
+
+| Task | Reported metrics |
+| --- | --- |
+| Left atrial multi-structure segmentation · CT | Dice 0.9549 · HD 9.2957 mm |
+| Left atrial cavity segmentation · MRI | Dice 0.8299 · HD 20.3099 mm |
+| Left atrial scar quantification · MRI | ACC 0.6562 · G-DSC 0.3710 · SEN 0.3124 |
+| Contrast-enhanced LiSeg | In-domain: Dice 0.9713, HD 20.1800 mm · Out-of-domain: Dice 0.9797, HD 11.3600 mm |
+| Whole-heart segmentation · MRI | Whole-heart Dice 0.9005 · HD 21.0346 mm |
+| Whole-heart segmentation · CT | Whole-heart Dice 0.9394 · HD 12.0265 mm |
+
+</details>
+
+## Papers and code
+
+- **Left Atrium · CT**\
+  [AGSW-LAMS: Adaptive Gaussian Soft Windowing for Left Atrial Multi-Structure Segmentation](https://papers.miccai.org/miccai-2026-sat/CARE_022.html) · Wang et al.\
+  [Single-Gaussian CT code](tracks/left_atrium/la_multistructure_segmentation_ct/code/single_gaussian_care/) · [Five-fold weights](tracks/left_atrium/la_multistructure_segmentation_ct/weights/) · [Training logs](tracks/left_atrium/la_multistructure_segmentation_ct/code/single_gaussian_care/reports/training/)
+
+- **Liver · Contrast-enhanced MRI**\
+  [CIRSeg: Coarse-to-Fine Intensity-Robust Liver Segmentation with Source-Free Continual Test-Time Adaptation](https://papers.miccai.org/miccai-2026-sat/CARE_030.html) · Xu et al.\
+  [LiSeg code](tracks/liver/liseg/) · [arXiv](https://arxiv.org/abs/2610.09784)
+
+- **Myocardium · MyoPS**\
+  [Decoupling Supervision and Recoupling Context: Reliability-Aware Soft-Prior Learning for Myocardial Scar and Edema Segmentation](https://papers.miccai.org/miccai-2026-sat/CARE_047.html) · Wang et al.\
+  Results reported on the official validation set.
+
+- **Whole Heart · MRI**\
+  [Structure-Reliability-Guided ROI and Donor Fusion for Multi-Center MR Whole-Heart Segmentation](https://papers.miccai.org/miccai-2026-sat/CARE_029.html) · Du et al.\
+  [Whole-heart CT and MRI code](tracks/whole_heart/whole_heart_segmentation/)
+
+The MICCAI paper pages include BibTeX citations.
+
+## Repository guide
+
+[Browse the track directories](tracks/) · [Competition notes](docs/CARE_2026.md)
+
+<details>
+<summary>Repository layout, data handling, and contributor checks</summary>
+
+### Repository scope
+
+This repository is public. Model-weight releases require sharing permission under the CARE data agreement.
 
 - Source code, configurations, tests, and Docker files
 - Reproducible experiment metadata and evaluation summaries
@@ -21,7 +86,7 @@ people and non-commercial scientific research; a private GitHub repository does
 not replace those restrictions. Ignore rules reduce accidental additions but can
 be bypassed, so every push also requires review and a safety scan.
 
-## Suggested layout
+### Repository layout
 
 ```text
 tracks/
@@ -51,7 +116,7 @@ directory. Create implementation subdirectories only when real files are added.
 Whole Heart remains one official task; `ct/` and `mr/` are modality-specific
 evaluation branches beneath it.
 
-## Model weights
+### Model weights
 
 Common checkpoint extensions inside each
 `tracks/<track>/<task>/weights/` directory are preconfigured for Git LFS in
@@ -83,7 +148,7 @@ and runtime dependencies are already present. The current Left Atrium, Liver,
 and Whole Heart instructions explicitly require no network access; always check
 the latest instructions for the selected track.
 
-## Safety checklist before pushing
+### Safety checklist before pushing
 
 1. Before committing, run `python3 scripts/check_repository_safety.py --staged`.
 2. Before pushing, run `python3 scripts/check_repository_safety.py --all`.
@@ -93,10 +158,12 @@ the latest instructions for the selected track.
 6. Update the weight manifest and verify each checksum.
 7. Grant repository access only to approved team members.
 
-## Official resources
+### Official resources
 
 - [CARE 2026 website](https://zmic.org.cn/care_2026/)
 - [FAQ](https://www.zmic.org.cn/care_2026/faq/)
 - [Validation submission instructions](https://www.zmic.org.cn/care_2026/valid_submission/)
 - [Paper submission instructions](https://zmic.org.cn/care_2026/paper_submission/)
 - [Data access agreement](https://zmic.org.cn/flask/download/Agreement_CARE_Username.pdf/)
+
+</details>
