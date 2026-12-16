@@ -1,0 +1,65 @@
+#!/bin/bash
+set -euo pipefail
+
+CASCADE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="${CARE_PROJECT_ROOT:-$(cd "${CASCADE_DIR}/.." && pwd)}"
+
+export nnUNet_raw="${nnUNet_raw:-${PROJECT_ROOT}/DATASET/nnUNet_raw}"
+export nnUNet_preprocessed="${nnUNet_preprocessed:-${PROJECT_ROOT}/DATASET/nnUNet_preprocessed}"
+export nnUNet_results="${nnUNet_results:-${PROJECT_ROOT}/DATASET/nnUNet_result}"
+export nnUNet_compile="${nnUNet_compile:-false}"
+export PYTHONPATH="${CASCADE_DIR}/python${PYTHONPATH:+:${PYTHONPATH}}"
+
+TRAIN_ROOT="${TRAIN_ROOT:-${PROJECT_ROOT}/CARE-Workspace/original_data/Myo_train/MyoPS_train}"
+INPUT_ROOT="${INPUT_ROOT:-${PROJECT_ROOT}/CARE-Workspace/original_data/Myo_val/MyoPS_val}"
+
+SCAR_OLD_ID="${SCAR_OLD_ID:-538}"
+SCAR_OLD_NAME="${SCAR_OLD_NAME:-Dataset538_MyoPSScarLGEAllSynth}"
+EDEMA_OLD_ID="${EDEMA_OLD_ID:-539}"
+EDEMA_OLD_NAME="${EDEMA_OLD_NAME:-Dataset539_MyoPSEdemaMultiBCSynth}"
+
+SCAR_PRIOR_ID="${SCAR_PRIOR_ID:-555}"
+SCAR_PRIOR_NAME="${SCAR_PRIOR_NAME:-Dataset555_MyoPSScarAnatomyPriorLGEAll}"
+EDEMA_PRIOR_ID="${EDEMA_PRIOR_ID:-556}"
+EDEMA_PRIOR_NAME="${EDEMA_PRIOR_NAME:-Dataset556_MyoPSEdemaAnatomyPriorMultiBC}"
+
+SCAR_CASCADE_ID="${SCAR_CASCADE_ID:-557}"
+SCAR_CASCADE_NAME="${SCAR_CASCADE_NAME:-Dataset557_MyoPSScarAnatomyCascade}"
+EDEMA_CASCADE_ID="${EDEMA_CASCADE_ID:-558}"
+EDEMA_CASCADE_NAME="${EDEMA_CASCADE_NAME:-Dataset558_MyoPSEdemaAnatomyCascade}"
+
+TRAINER="${TRAINER:-nnUNetTrainer}"
+PLANS="${PLANS:-nnUNetPlans}"
+CONFIGURATION="${CONFIGURATION:-2d}"
+FOLDS="${FOLDS:-0}"
+CHECKPOINT="${CHECKPOINT:-checkpoint_best.pth}"
+NUM_PROCESSES="${NUM_PROCESSES:-8}"
+
+RUN_TAG="${RUN_TAG:-anatomy_cascade_$(date +%Y%m%d_%H%M%S)}"
+WORK_ROOT="${WORK_ROOT:-${PROJECT_ROOT}/anatomy_cascade_runs/${RUN_TAG}}"
+TEAM_NAME="${TEAM_NAME:-Monster}"
+ZIP_PATH="${ZIP_PATH:-${WORK_ROOT}/CARE-Myocardium-${TEAM_NAME}-${RUN_TAG}.zip}"
+
+SCAR_CASCADE_WEIGHT="${SCAR_CASCADE_WEIGHT:-0.4}"
+EDEMA_CASCADE_WEIGHT="${EDEMA_CASCADE_WEIGHT:-0.4}"
+SELECTED_WEIGHTS_ENV="${CASCADE_DIR}/selected_weights.env"
+
+SCAR_OLD_RAW="${nnUNet_raw}/${SCAR_OLD_NAME}"
+EDEMA_OLD_RAW="${nnUNet_raw}/${EDEMA_OLD_NAME}"
+SCAR_PRIOR_RAW="${nnUNet_raw}/${SCAR_PRIOR_NAME}"
+EDEMA_PRIOR_RAW="${nnUNet_raw}/${EDEMA_PRIOR_NAME}"
+SCAR_CASCADE_RAW="${nnUNet_raw}/${SCAR_CASCADE_NAME}"
+EDEMA_CASCADE_RAW="${nnUNet_raw}/${EDEMA_CASCADE_NAME}"
+
+SCAR_OLD_MODEL="${nnUNet_results}/${SCAR_OLD_NAME}/${TRAINER}__${PLANS}__${CONFIGURATION}"
+EDEMA_OLD_MODEL="${nnUNet_results}/${EDEMA_OLD_NAME}/${TRAINER}__${PLANS}__${CONFIGURATION}"
+SCAR_PRIOR_MODEL="${nnUNet_results}/${SCAR_PRIOR_NAME}/${TRAINER}__${PLANS}__${CONFIGURATION}"
+EDEMA_PRIOR_MODEL="${nnUNet_results}/${EDEMA_PRIOR_NAME}/${TRAINER}__${PLANS}__${CONFIGURATION}"
+SCAR_CASCADE_MODEL="${nnUNet_results}/${SCAR_CASCADE_NAME}/${TRAINER}__${PLANS}__${CONFIGURATION}"
+EDEMA_CASCADE_MODEL="${nnUNet_results}/${EDEMA_CASCADE_NAME}/${TRAINER}__${PLANS}__${CONFIGURATION}"
+
+PRIOR_SOURCE_PRED_ROOT="${PRIOR_SOURCE_PRED_ROOT:-${PROJECT_ROOT}/anatomy_prior_source_predictions}"
+SCAR_PRIOR_SOURCE_TR="${PRIOR_SOURCE_PRED_ROOT}/${SCAR_PRIOR_NAME}/scar_source_imagesTr"
+SCAR_PRIOR_SOURCE_TS="${PRIOR_SOURCE_PRED_ROOT}/${SCAR_PRIOR_NAME}/scar_source_imagesTs"
+EDEMA_PRIOR_SOURCE_TR="${PRIOR_SOURCE_PRED_ROOT}/${EDEMA_PRIOR_NAME}/edema_source_imagesTr"
+EDEMA_PRIOR_SOURCE_TS="${PRIOR_SOURCE_PRED_ROOT}/${EDEMA_PRIOR_NAME}/edema_source_imagesTs"

@@ -1,0 +1,19 @@
+{
+  "name": "MYOPS_FINAL_MyoPS_AnatomyCascade_Fold0",
+  "status": "final_verified_source",
+  "task": "CARE 2026 MyoPS",
+  "fold": 0,
+  "checkpoint": "checkpoint_best.pth",
+  "tta": true,
+  "scar_cascade_weight": 0.45,
+  "edema_cascade_weight": 1.0,
+  "datasets": {
+    "scar_anchor": "Dataset538_MyoPSScarLGEAllSynth",
+    "edema_anchor": "Dataset539_MyoPSEdemaMultiBCSynth",
+    "scar_prior": "Dataset555_MyoPSScarAnatomyPriorLGEAll",
+    "edema_prior": "Dataset556_MyoPSEdemaAnatomyPriorMultiBC",
+    "scar_cascade": "Dataset557_MyoPSScarAnatomyCascade",
+    "edema_cascade": "Dataset558_MyoPSEdemaAnatomyCascade"
+  },
+  "source_of_code": "MYOPS_ANATOMY_CASCADE_V1"
+}
