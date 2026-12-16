@@ -1,0 +1,14 @@
+{
+  "five_fold_strict_weight_load": true,
+  "synthetic_forward_finite": true,
+  "output_shape": [
+    1,
+    4,
+    112,
+    112,
+    192
+  ],
+  "weight_tensor_equality_to_original": true,
+  "no_patient_data_used_in_test": true,
+  "weight_binary_upload": "all five verified in remote Git LFS"
+}

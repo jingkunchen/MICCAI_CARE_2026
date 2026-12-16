@@ -1,0 +1,201 @@
+diff --git a/nnunetv2/run/run_training.py b/nnunetv2/run/run_training.py
+index 349fa56..bf2fff7 100644
+--- a/nnunetv2/run/run_training.py
++++ b/nnunetv2/run/run_training.py
+@@ -3,6 +3,7 @@ import multiprocessing
+ import os
+ import socket
+ from dataclasses import dataclass
++from datetime import timedelta
+ from functools import partial
+ from typing import Callable, Optional, Union
+ 
+@@ -49,6 +50,7 @@ def init_ddp_process_group(device: torch.device, **kwargs) -> None:
+     """
+     if _INIT_PROCESS_GROUP_SUPPORTS_DEVICE_ID:
+         kwargs['device_id'] = device
++    kwargs.setdefault('timeout', timedelta(seconds=int(os.environ.get('NNUNET_DDP_TIMEOUT_SECONDS', '14400'))))
+     dist.init_process_group(**kwargs)
+ 
+ 
+@@ -103,9 +105,10 @@ def maybe_load_checkpoint(nnunet_trainer: nnUNetTrainer, continue_training: bool
+         raise RuntimeError('Cannot both continue a training AND load pretrained weights. Pretrained weights can only '
+                            'be used at the beginning of the training.')
+     if continue_training:
+-        expected_checkpoint_file = join(nnunet_trainer.output_folder, 'checkpoint_final.pth')
++        # latest 是可中断续训 checkpoint，包含 Mean Teacher；final/best 仅作兼容回退。
++        expected_checkpoint_file = join(nnunet_trainer.output_folder, 'checkpoint_latest.pth')
+         if not isfile(expected_checkpoint_file):
+-            expected_checkpoint_file = join(nnunet_trainer.output_folder, 'checkpoint_latest.pth')
++            expected_checkpoint_file = join(nnunet_trainer.output_folder, 'checkpoint_final.pth')
+         # special case where --c is used to run a previously aborted validation
+         if not isfile(expected_checkpoint_file):
+             expected_checkpoint_file = join(nnunet_trainer.output_folder, 'checkpoint_best.pth')
+@@ -181,6 +184,10 @@ def run_intranode_ddp(rank: int, trainer_factory: Callable[[torch.device], nnUNe
+     os.environ["LOCAL_RANK"] = str(rank)
+     os.environ["LOCAL_WORLD_SIZE"] = str(world_size)
+ 
++    # spawn 创建的新进程不会继承父进程的 torch 线程设置；显式对齐 CUDA 训练入口。
++    torch.set_num_threads(int(os.environ.get('nnUNet_CPU_THREADS', '1')))
++    torch.set_num_interop_threads(1)
++    print(f'DDP rank {rank}: CPU threads={torch.get_num_threads()}, interop={torch.get_num_interop_threads()}', flush=True)
+     device = torch.device('cuda', rank)
+     torch.cuda.set_device(device)
+     init_ddp_process_group(device, backend="nccl", rank=rank, world_size=world_size)
+diff --git a/nnunetv2/training/nnUNetTrainer/nnUNetTrainer.py b/nnunetv2/training/nnUNetTrainer/nnUNetTrainer.py
+index fc1e0ba..e4b2058 100644
+--- a/nnunetv2/training/nnUNetTrainer/nnUNetTrainer.py
++++ b/nnunetv2/training/nnUNetTrainer/nnUNetTrainer.py
+@@ -754,12 +754,12 @@ class nnUNetTrainer(object):
+             mt_gen_train = NonDetMultiThreadedAugmenter(data_loader=dl_tr, transform=None,
+                                                         num_processes=allowed_num_processes,
+                                                         num_cached=max(6, allowed_num_processes // 2), seeds=None,
+-                                                        pin_memory=self.device.type == 'cuda', wait_time=0.002)
++                                                        pin_memory=self.device.type == 'cuda', wait_time=float(os.environ.get("nnUNet_AUG_WAIT_TIME", "0.002")))
+             mt_gen_val = NonDetMultiThreadedAugmenter(data_loader=dl_val,
+                                                       transform=None, num_processes=max(1, allowed_num_processes // 2),
+                                                       num_cached=max(3, allowed_num_processes // 4), seeds=None,
+                                                       pin_memory=self.device.type == 'cuda',
+-                                                      wait_time=0.002)
++                                                      wait_time=float(os.environ.get("nnUNet_AUG_WAIT_TIME", "0.002")))
+         # # let's get this party started
+         _ = next(mt_gen_train)
+         _ = next(mt_gen_val)
+@@ -1018,7 +1018,8 @@ class nnUNetTrainer(object):
+         self.current_epoch += 1
+ 
+         # now we can delete latest
+-        if self.global_rank == 0 and isfile(join(self.output_folder, "checkpoint_latest.pth")):
++        if self.global_rank == 0 and isfile(join(self.output_folder, "checkpoint_latest.pth")) \
++                and not getattr(self, 'keep_latest_checkpoint', False):
+             os.remove(join(self.output_folder, "checkpoint_latest.pth"))
+ 
+         # shut down dataloaders
+@@ -1209,7 +1210,7 @@ class nnUNetTrainer(object):
+         exit_now = self._exit_signal_received()
+ 
+         # handling periodic checkpointing
+-        save_latest_checkpoint = (self.current_epoch + 1) % self.save_every == 0 and self.current_epoch != (self.num_epochs - 1)
++        save_latest_checkpoint = (self.current_epoch + 1) % self.save_every == 0
+         if save_latest_checkpoint or exit_now:
+             self.save_checkpoint(join(self.output_folder, 'checkpoint_latest.pth'))
+ 
+@@ -1252,7 +1253,19 @@ class nnUNetTrainer(object):
+                     'trainer_name': self.__class__.__name__,
+                     'inference_allowed_mirroring_axes': self.inference_allowed_mirroring_axes,
+                 }
+-                torch.save(checkpoint, filename)
++                # Mean Teacher 只在 latest 中保存，供中断续训恢复；best/final 仍保持普通推理 checkpoint。
++                teacher = getattr(self, 'teacher_network', None)
++                if os.path.basename(filename) == 'checkpoint_latest.pth' and teacher is not None:
++                    checkpoint['teacher_weights'] = {
++                        k: v.detach().cpu() for k, v in teacher.state_dict().items()
++                    }
++                if os.path.basename(filename) == 'checkpoint_latest.pth':
++                    # latest 写入完成后再替换，避免中断留下损坏 checkpoint。
++                    tmp_filename = filename + '.tmp'
++                    torch.save(checkpoint, tmp_filename)
++                    os.replace(tmp_filename, filename)
++                else:
++                    torch.save(checkpoint, filename)
+             else:
+                 self.print_to_log_file('No checkpoint written, checkpointing is disabled')
+ 
+@@ -1294,6 +1307,22 @@ class nnUNetTrainer(object):
+             if checkpoint['grad_scaler_state'] is not None:
+                 self.grad_scaler.load_state_dict(checkpoint['grad_scaler_state'])
+ 
++        # 仅 latest 设计为带 teacher 的续训 checkpoint；旧 checkpoint 兼容回退到 student。
++        teacher = getattr(self, 'teacher_network', None)
++        if teacher is not None:
++            if 'teacher_weights' in checkpoint:
++                teacher.load_state_dict(checkpoint['teacher_weights'])
++                teacher.eval()
++                self.print_to_log_file('Mean Teacher weights restored from checkpoint')
++            elif self.current_epoch >= getattr(self, 'epoch_student', float('inf')):
++                student = self.network.module if self.is_ddp else self.network
++                student = getattr(student, '_orig_mod', student)
++                teacher.load_state_dict(student.state_dict())
++                teacher.eval()
++                self.print_to_log_file(
++                    'Checkpoint has no teacher weights; initialized teacher from student'
++                )
++
+     def perform_actual_validation(self, save_probabilities: bool = False):
+         self.set_deep_supervision_enabled(False)
+         self.network.eval()
+diff --git a/nnunetv2/utilities/find_class_by_name.py b/nnunetv2/utilities/find_class_by_name.py
+index d6b854a..a2d4f2b 100644
+--- a/nnunetv2/utilities/find_class_by_name.py
++++ b/nnunetv2/utilities/find_class_by_name.py
+@@ -51,10 +51,12 @@ def _module_originates_from_path(module, path: str) -> bool:
+ @contextmanager
+ def temporarily_cleanup_imports_from_path(path: str):
+     """
+-    Removes modules imported from `path` when leaving the context.
++    Removes modules imported from `path` when leaving the context unless the
++    returned callback is used to preserve them.
+ 
+     This prevents one external trainer directory from poisoning later lookups through
+-    reused entries in sys.modules.
++    reused entries in sys.modules. A successfully found class must keep its module
++    registered so that multiprocessing can pickle it by module and name.
+     """
+     path = abspath(path)
+     previously_loaded = {
+@@ -62,16 +64,23 @@ def temporarily_cleanup_imports_from_path(path: str):
+         for name, module in sys.modules.items()
+         if module is not None and _module_originates_from_path(module, path)
+     }
++    preserve_imports = False
++
++    def preserve():
++        nonlocal preserve_imports
++        preserve_imports = True
++
+     try:
+-        yield
++        yield preserve
+     finally:
+-        for name, module in list(sys.modules.items()):
+-            if (
+-                name not in previously_loaded
+-                and module is not None
+-                and _module_originates_from_path(module, path)
+-            ):
+-                sys.modules.pop(name, None)
++        if not preserve_imports:
++            for name, module in list(sys.modules.items()):
++                if (
++                    name not in previously_loaded
++                    and module is not None
++                    and _module_originates_from_path(module, path)
++                ):
++                    sys.modules.pop(name, None)
+ 
+ 
+ def _recursive_find_python_class(folder: str, class_name: str, current_module: str | None, verbose: bool = False):
+@@ -158,17 +167,21 @@ def recursive_find_python_class(
+ 
+     with ExitStack() as stack:
+         stack.enter_context(temporarily_extend_syspath(base_folder))
++        preserve_imports = None
+         if cleanup_imports_from_base_folder:
+-            stack.enter_context(temporarily_cleanup_imports_from_path(base_folder))
++            preserve_imports = stack.enter_context(temporarily_cleanup_imports_from_path(base_folder))
+ 
+         if verbose:
+             print(
+                 f"Searching for class {class_name} in folder {folder} with current module {current_module}"
+             )
+ 
+-        return _recursive_find_python_class(
++        result = _recursive_find_python_class(
+             folder,
+             class_name,
+             current_module=current_module,
+             verbose=verbose,
+         )
++        if result is not None and preserve_imports is not None:
++            preserve_imports()
++        return result

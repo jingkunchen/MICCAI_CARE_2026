@@ -1,0 +1,22 @@
+{
+  "num_classes": 4,
+  "class_names": [
+    "background",
+    "left_atrial_cavity",
+    "left_atrial_appendage",
+    "pulmonary_veins"
+  ],
+  "mu": [
+    1000.3601684570312,
+    1540.0941162109375,
+    1299.630615234375,
+    1451.65673828125
+  ],
+  "sigma": [
+    40253.930566323404,
+    192.40067601928993,
+    59.649140957199975,
+    142.765748746011
+  ],
+  "note": "\u5355\u4f4d: \u539f\u59cbCT\u503c (0-4095)\u3002\u7528\u4e8e\u751f\u6210\u52a0\u6743\u56fe\u50cf: output = exp(-(x-\u03bc)\u00b2/(2\u03c3\u00b2)) * x"
+}
